@@ -1,4 +1,4 @@
-package com.rafi.order_service;
+package com.abdhu.order_service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

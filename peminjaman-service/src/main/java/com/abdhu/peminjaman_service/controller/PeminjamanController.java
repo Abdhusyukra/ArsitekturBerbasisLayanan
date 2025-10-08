@@ -2,51 +2,61 @@ package com.abdhu.peminjaman_service.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.abdhu.peminjaman_service.model.Peminjaman;
+import com.abdhu.peminjaman_service.service.PeminjamanProducerService;
+import com.abdhu.peminjaman_service.model.PeminjamanQuery;
+import com.abdhu.peminjaman_service.repository.PeminjamanQueryRepository;
+import com.abdhu.peminjaman_service.vo.ResponseTemplate;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.abdhu.peminjaman_service.model.Peminjaman;
-import com.abdhu.peminjaman_service.service.PeminjamanService;
-import com.abdhu.peminjaman_service.vo.ResponseTemplate;
-
 @RestController
 @RequestMapping("/api/peminjaman")
 public class PeminjamanController {
-    @Autowired
-    private PeminjamanService peminjamanService;
+
+    private final PeminjamanProducerService peminjamanService;
+    private final PeminjamanQueryRepository peminjamanQueryRepository;
+
+    public PeminjamanController(PeminjamanProducerService peminjamanService, PeminjamanQueryRepository peminjamanQueryRepository) {
+        this.peminjamanService = peminjamanService;
+        this.peminjamanQueryRepository = peminjamanQueryRepository;
+    }
 
     @GetMapping
-    public List<Peminjaman> getAllPeminjamans() {
-        return peminjamanService.getAllPeminjamans();
+    public ResponseEntity<List<ResponseTemplate>> getAllPeminjamans() {
+        List<ResponseTemplate> responseTemplate = peminjamanService.getAllPeminjamans();
+        return responseTemplate != null ? ResponseEntity.ok(responseTemplate): ResponseEntity.notFound().build();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Peminjaman> getPeminjamanById(@PathVariable Long id) {
-        Peminjaman peminjaman = peminjamanService.getPeminjamanById(id);
-        return peminjaman != null ? ResponseEntity.ok(peminjaman) : ResponseEntity.notFound().build();
+    public ResponseEntity<PeminjamanQuery> getPeminjamanById(@PathVariable Long id) {
+        return peminjamanQueryRepository.findById(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping // Modified to accept Peminjaman object directly
-    public Peminjaman createPeminjaman(@RequestBody Peminjaman peminjaman) {
-        return peminjamanService.createPeminjaman(peminjaman);
+    @GetMapping("/anggota/{id}")
+    public ResponseEntity<List<ResponseTemplate>> getPeminjamanWithAnggotaById(@PathVariable Long id) {
+        List<ResponseTemplate> responseTemplate = peminjamanService.getAllPeminjamanWithAnggotaAndBuku(id);
+        return responseTemplate != null ? ResponseEntity.ok(responseTemplate): ResponseEntity.notFound().build();
     }
-    
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletePeminjaman(@PathVariable Long id) {
+
+    @PostMapping
+    public ResponseEntity<Peminjaman> createPeminjaman(@RequestBody Peminjaman peminjaman) {
+        Peminjaman savedPeminjaman = peminjamanService.createPeminjaman(peminjaman);
+        return ResponseEntity.ok(savedPeminjaman);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<?> deletePeminjaman(@PathVariable long id) {
         peminjamanService.deletePeminjaman(id);
         return ResponseEntity.ok().build();
-    }
-
-    @GetMapping("/buku/{id}")
-    public ResponseEntity<List<ResponseTemplate>> getPeminjamanWithBookById(@PathVariable Long id) {
-        List<ResponseTemplate> responseTemplate = peminjamanService.getPeminjamanWithBookById(id);
-        return responseTemplate != null ? ResponseEntity.ok(responseTemplate): ResponseEntity.notFound().build();
     }
 }

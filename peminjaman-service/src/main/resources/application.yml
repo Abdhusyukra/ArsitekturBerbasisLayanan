@@ -1,19 +1,70 @@
-spring:
-  application:
-    name: peminjaman
+# spring:
+#   application:
+#     name: peminjaman
+#   datasource:
+#     url: jdbc:h2:mem:testdb
+#     driver-class-name: org.h2.Driver
+#     username: sa
+#     password: password
+#   jpa:
+#     database-platform: org.hibernate.dialect.H2Dialect
+#     hibernate:
+#       ddl-auto: create-drop
+#     show-sql: true
+#     properties:
+#       hibernate:
+#         "[format_sql]": true
+#   h2:
+#     console:
+#       enabled: true
+#       path: /h2-console
+#   rabbitmq:
+#     host: localhost
+#     port: 5672
+#     username: guest
+#     password: guest
+#     template:
+#       exchange: order.exchange
+#     listener:
+#       simple:
+#         default-requeue-rejected: false
+#   mail:
+#     host: "smtp.gmail.com"
+#     port: "587"
+#     username: "abdhusyukra18@gmail.com"
+#     password: "yrrpqbhfudzwhdrm"
+#     properties:
+#       "[mail.smtp.connectiontimeout]": 5000
+#       "[mail.smtp.timeout]": 3000
+#       "[mail.smtp.writetimeout]": 5000
+#       "[mail.smtp.auth]": true
+#       "[mail.smtp.starttls.enable]": true
+
+# app:
+#   rabbitmq:
+#     queue: order.queue
+#     exchange: order.exchange
+#     routing-key: order.routing.key
+
+# logging:
+#   level:
+#     "[com.rafi.rabbitmq]": DEBUG
+
+  spring:
+    application:
+      name: peminjaman-service
+    data:
+      mongodb:
+        uri: mongodb://localhost:27017/peminjaman_query_db
   datasource:
-    url: jdbc:h2:mem:testdb
+    url: jdbc:h2:file:./target/h2db/db/peminjaman;DB_CLOSE_DELAY= -1
     driver-class-name: org.h2.Driver
     username: sa
     password: password
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-    properties:
-      hibernate:
-        "[format_sql]": true
+      ddl-auto: update
   h2:
     console:
       enabled: true
@@ -24,7 +75,7 @@ spring:
     username: guest
     password: guest
     template:
-      exchange: order.exchange
+      exchange: peminjaman.exchange
     listener:
       simple:
         default-requeue-rejected: false
@@ -39,13 +90,18 @@ spring:
       "[mail.smtp.writetimeout]": 5000
       "[mail.smtp.auth]": true
       "[mail.smtp.starttls.enable]": true
+  
+  logging:
+  file:
+    name: peminjaman.log
+    path: /opt/logs/
+  
 
-app:
+  app:
   rabbitmq:
-    queue: order.queue
-    exchange: order.exchange
-    routing-key: order.routing.key
-
-logging:
-  level:
-    "[com.rafi.rabbitmq]": DEBUG
+    queue: peminjaman.queue
+    exchange: peminjaman.exchange
+    routing-key: peminjaman.routing.key
+  
+  server:
+  port: 8088

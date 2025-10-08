@@ -1,36 +1,25 @@
 package com.abdhu.peminjaman_service.vo;
 
-import com.abdhu.peminjaman_service.model.Peminjaman;
-
+import com.abdhu.peminjaman_service.model.PeminjamanQuery;
 public class ResponseTemplate {
-    Peminjaman peminjaman;
-    Buku buku;
+    PeminjamanQuery peminjaman;
     Anggota anggota;
+    Buku buku;
 
-    public ResponseTemplate(){
+    public ResponseTemplate() {}
 
-    }
-
-    public ResponseTemplate(Peminjaman peminjaman, Buku buku, Anggota anggota) {
+    public ResponseTemplate(PeminjamanQuery peminjaman, Anggota anggota, Buku buku) {
         this.peminjaman = peminjaman;
-        this.buku = buku;
         this.anggota = anggota;
+        this.buku = buku;
     }
 
-    public Peminjaman getPeminjaman() {
+    public PeminjamanQuery getPeminjaman() {
         return peminjaman;
     }
 
-    public void setPeminjaman(Peminjaman peminjaman) {
+    public void setPeminjaman(PeminjamanQuery peminjaman) {
         this.peminjaman = peminjaman;
-    }
-
-    public Buku getBuku() {
-        return buku;
-    }
-
-    public void setBuku(Buku buku) {
-        this.buku = buku;
     }
 
     public Anggota getAnggota() {
@@ -41,9 +30,13 @@ public class ResponseTemplate {
         this.anggota = anggota;
     }
 
-    @Override
-    public String toString() {
-        // TODO Auto-generated method stub
-        return super.toString();
+    public Buku getBuku() {
+        return buku;
     }
+
+    public void setBuku(Buku buku) {
+        this.buku = buku;
+    }
+
+    
 }
